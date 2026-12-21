@@ -1,0 +1,16 @@
+npm init -y
+npm install express
+docker build -t program6 .
+docker tag program6 bharathc2003/program6:latest
+docker login -u bharathc2003
+docker push bharathc2003/program6:latest
+docker tag program6 ghcr.io/<github-username>/program6:latest
+docker login ghcr.io -u <github-username>
+docker push ghcr.io/<github-username>/program6:latest
+echo "node_modules" > .gitignore
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/<github-username>/program6.git
+git push -u origin main
